@@ -2,6 +2,9 @@
 
 /** @var yii\web\View $this */
 
+use yii\helpers\Url;
+use yii\widgets\LinkPager;
+
 $this->title = 'Test 1 — ooptimo';
 ?>
 <div class="site-test1">
@@ -28,6 +31,25 @@ $this->title = 'Test 1 — ooptimo';
 	<div class="posts-list">
 		<div class="row mt-4">
 			<h2>Posts</h2>
+		</div>
+		<div class="row mt-3">
+			<?php if(empty($data)): ?>
+				<p>No posts found.</p>
+				<?php else: ?>
+				<?php foreach($data as $post): ?>
+					<div class="col-md-4 post-item mb-3">
+						<a href="<?=Url::to(['site/post', 'postId' => $post['id'], 'page' => isset($_GET['page']) ? $_GET['page'] : 1])?>"><img src="https://placehold.co/600x400" alt="Placeholder image" class="img-fluid mb-2"></a>
+						<a href="<?=Url::to(['site/post', 'postId' => $post['id'], 'page' => isset($_GET['page']) ? $_GET['page'] : 1])?>" class="post-title"><h4><?= htmlspecialchars($post['title']) ?></h4></a>
+						<a href="<?=Url::to(['site/post', 'postId' => $post['id'], 'page' => isset($_GET['page']) ? $_GET['page'] : 1])?>" class="btn btn-primary btn-sm mb-3">See post</a>
+					</div>
+				<?php endforeach; ?>
+			<?php endif; ?>
+			
+			<div class="mt-4 d-flex justify-content-center">
+				<?php echo LinkPager::widget([
+					'pagination' => $pagination,
+				]); ?>
+			</div>
 		</div>
 	</div>
 </div>
