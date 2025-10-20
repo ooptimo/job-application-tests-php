@@ -1,4 +1,4 @@
-main > .container {
+main>.container {
     padding: 70px 15px 20px;
 }
 
@@ -8,7 +8,7 @@ main > .container {
     height: 60px;
 }
 
-.footer > .container {
+.footer>.container {
     padding-right: 15px;
     padding-left: 15px;
 }
@@ -27,4 +27,19 @@ main > .container {
     display: block;
     margin-top: 5px;
     color: #999;
+}
+
+a.post-title {
+    color: #333;
+    text-decoration: none;
+}
+
+.pagination a,
+.pagination span {
+    padding: 5px;
+    font-size: 20px;
+}
+
+.pagination .active a {
+    font-weight: bold;
 }
