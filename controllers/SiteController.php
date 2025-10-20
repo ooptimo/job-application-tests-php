@@ -76,7 +76,6 @@ class SiteController extends Controller{
          * Since we have some time left, let's add a simple post view page with a simple "post not found" handling.
          * (you can test it by changing the postId parameter to a non-existing one in the URL)
          */
-        print_r($page);
 
         if(empty($postId)) {
             return $this->redirect(['site/test1']);
