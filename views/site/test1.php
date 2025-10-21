@@ -27,7 +27,67 @@ $this->title = 'Test 1 — ooptimo';
 	
 	<div class="posts-list">
 		<div class="row mt-4">
-			<h2>Posts</h2>
+			<div class="col-md-12">
+				<h2>Posts</h2>
+				
+				<?php if (isset($error) && $error): ?>
+					<div class="alert alert-danger" role="alert">
+						<?= $error ?>
+					</div>
+				<?php endif; ?>
+				
+				<?php if (!empty($posts)): ?>
+					<div class="row">
+						<?php foreach ($posts as $post): ?>
+							<div class="col-md-6 col-lg-4 mb-4">
+								<div class="card h-100">
+									<div class="card-body">
+										<h5 class="card-title"><?= $post->title ?></h5>
+										<p class="card-text"><?= $post->body ?></p>
+									</div>
+									<div class="card-footer">
+										<small class="text-muted">
+											Post ID: <?= $post->id ?> | User ID: <?= $post->userId ?>
+										</small>
+									</div>
+								</div>
+							</div>
+						<?php endforeach; ?>
+					</div>
+					
+					<?php if ($pagination && $pagination->pageCount > 1): ?>
+						<div class="row mt-4">
+							<div class="col-md-12">
+								<nav aria-label="Posts pagination">
+									<?= \yii\widgets\LinkPager::widget([
+										'pagination' => $pagination,
+										'options' => ['class' => 'pagination justify-content-center'],
+										'linkOptions' => ['class' => 'page-link'],
+										'pageCssClass' => 'page-item',
+										'activePageCssClass' => 'active',
+										'disabledPageCssClass' => 'disabled',
+										'prevPageLabel' => '&laquo; Previous',
+										'nextPageLabel' => 'Next &raquo;',
+										'firstPageLabel' => '&laquo;&laquo; First',
+										'lastPageLabel' => 'Last &raquo;&raquo;',
+									]) ?>
+								</nav>
+								
+								<div class="pagination-info text-center mt-3">
+									<small class="text-muted">
+										Showing <?= $pagination->offset + 1 ?> - <?= min($pagination->offset + $pagination->limit, $pagination->totalCount) ?> 
+										of <?= $pagination->totalCount ?> posts
+									</small>
+								</div>
+							</div>
+						</div>
+					<?php endif; ?>
+				<?php else: ?>
+					<div class="alert alert-info" role="alert">
+						No posts available.
+					</div>
+				<?php endif; ?>
+			</div>
 		</div>
 	</div>
 </div>
