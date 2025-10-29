@@ -28,3 +28,44 @@ main > .container {
     margin-top: 5px;
     color: #999;
 }
+
+.posts {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.post {
+    margin: 0 auto 20px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.post-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.pagination-link {
+    padding: 10px 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.pagination-link:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.pagination-link.active {
+    background-color: #007bff;
+    color: #fff;
+}
